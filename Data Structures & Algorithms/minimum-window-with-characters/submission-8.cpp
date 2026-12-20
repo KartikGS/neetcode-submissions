@@ -1,0 +1,30 @@
+class Solution {
+public:
+    string minWindow(string s, string t) {
+        unordered_map<char, int> freq;
+        for(char c: t) freq[c]++;
+
+        int l = 0, start = 0, minSize = INT_MAX, cnt = freq.size();
+
+        for(int r = 0; r<s.size(); r++){
+            int rc = s[r];
+            if(!freq.count(rc)) continue;
+            freq[rc]--;
+            if(freq[rc]==0) cnt--;
+
+            while(cnt==0){
+                char lc = s[l];
+                if(r-l+1<minSize){
+                    minSize = r-l+1;
+                    start = l;
+                }
+                l++;
+                if(!freq.count(lc)) continue;
+                freq[lc]++;
+                if(freq[lc]==1) cnt++;
+            }
+        }
+
+        return minSize==INT_MAX?"":s.substr(start, minSize);
+    }
+};
